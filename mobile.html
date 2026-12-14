@@ -420,6 +420,12 @@ body.signed-in .header-inner .nav:not([hidden]) {
 body.signed-in .header-inner .nav a {min-width:0; width:100%; margin:0; box-sizing:border-box; padding:7px 2px; text-align:center; font-size:clamp(12px,3.5vw,18px);}
 body.signed-in .header-inner .nav .nav-label {white-space:normal; overflow-wrap:anywhere; max-width:100%;}
 </style>
+<style id="bottom-nav-v3">
+#app-bottom-nav[hidden]{display:none!important}
+#app-bottom-nav:not([hidden]){position:fixed!important;inset:auto 0 0 0!important;transform:none!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:auto!important;grid-auto-flow:row!important;justify-content:normal!important;align-items:stretch!important;box-sizing:border-box!important;width:100%!important;max-width:540px!important;margin:0 auto!important;gap:0!important;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))!important;overflow:visible!important;background:#fff;border-top:1px solid #cbd9ce;box-shadow:0 -3px 18px #23423912;z-index:65;}
+#app-bottom-nav>a{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0!important;width:100%!important;max-width:none!important;min-height:62px;box-sizing:border-box;margin:0!important;padding:7px 1px!important;border-radius:10px;font-size:clamp(12px,3.6vw,18px);line-height:1.2;white-space:normal;text-align:center;overflow-wrap:normal;grid-column:auto!important;grid-row:auto!important;}
+#app-bottom-nav .nav-glyph{display:block;width:25px;height:25px;margin:0;flex:none}#app-bottom-nav .nav-glyph svg{display:block;width:100%;height:100%}#app-bottom-nav .nav-label{display:block;white-space:nowrap;font-size:inherit}#app-bottom-nav>a.active{outline:none;background:#e4efe4;color:#24523e;text-decoration:none;box-shadow:inset 0 3px #42654e}#app-bottom-nav>a.active .nav-label{font-weight:900}
+</style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">跳至主要內容</a>
@@ -435,12 +441,7 @@ body.signed-in .header-inner .nav .nav-label {white-space:normal; overflow-wrap:
 </svg></span>
         <span class="brand-copy"><strong>樂齡共學</strong><small>分享智慧・溫暖共學</small></span>
       </a>
-      <nav class="nav" aria-label="主選單">
-        <a href="#home" data-nav="home"><span aria-hidden="true">🏠</span> 首頁</a>
-        <a href="#events" data-nav="events">🔎 找活動</a>
-        <a href="#mentors" data-nav="mentors">👥 找老師</a>
-        <a href="#guide" data-nav="guide">❔ 使用教學</a>
-      </nav>
+      
       <details class="mobile-tools"><summary>⚙ 輔助工具</summary><div class="header-actions">
         <button class="tiny-btn" id="page-voice" type="button" title="朗讀目前頁面導覽" aria-label="朗讀本頁" aria-pressed="false">🔊 朗讀本頁</button>
         <button class="tiny-btn" id="font-minus" type="button" aria-label="縮小文字">A− 縮小</button><button class="tiny-btn" id="font-plus" type="button" aria-label="放大文字">A+ 放大</button><span id="font-status" role="status">18px</span>
@@ -456,6 +457,12 @@ body.signed-in .header-inner .nav .nav-label {white-space:normal; overflow-wrap:
   <path d="M10 47c0-6 5-10 11-10 5 0 9 2 11 6 2-4 6-6 11-6 6 0 11 4 11 10" stroke="#FFFDF7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M17 50c4-2 9-3 15-3s11 1 15 3" stroke="#CDE6D7" stroke-width="4" stroke-linecap="round"/>
 </svg></span><span>樂齡共學</span></strong><p>讓專長成為連結，讓每段人生都持續發光。</p></div><div class="footer-links"><a href="#home"><span aria-hidden="true">🏠</span> 首頁</a><a href="#events">探索活動</a><a href="#guide">使用教學</a></div></div></footer>
+  <nav class="nav app-bottom-nav" id="app-bottom-nav" hidden aria-label="主選單">
+        <a href="#home" data-nav="home"><span aria-hidden="true">🏠</span> 首頁</a>
+        <a href="#events" data-nav="events">🔎 找活動</a>
+        <a href="#mentors" data-nav="mentors">👥 找老師</a>
+        <a href="#guide" data-nav="guide">❔ 使用教學</a>
+      </nav>
   <div id="help-root"></div>
   <div id="modal-root"></div>
   <div id="toast-root" role="status" aria-live="polite"></div>
